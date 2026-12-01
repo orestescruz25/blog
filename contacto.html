@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Mi blog</title>
+	<!-- Tailwind CSS v4 -->
+	<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+	<!-- Style para theme -->
+	<style type="text/tailwindcss">
+		@custom-variant dark (&:where(.dark, .dark *));
+	</style>
+	<!-- script, evita el destello blanco antes de cargar la página en modo oscuro -->
+	<script>
+		if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+			document.documentElement.classList.add('dark');
+		} else {
+			document.documentElement.classList.remove('dark');
+		}
+
+	</script>
+</head>
+
+<body class="dark:bg-gray-800">
+
+	<!-- BARRA DE TÍTULO -->
+	<div
+		class="py-12 my-12 text-center bg-gray-50 dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 transition-colors duration-300">
+		<div class="container mx-auto px-4 py-6 max-w-xl">
+
+			<!-- Título Principal -->
+			<h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-4 tracking-tight">
+				¡Bienvenidos a mi Blog!
+			</h1>
+
+			<!-- Subtítulo -->
+			<p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 font-normal max-w-prose mx-auto">
+				Un espacio donde comparto mis ideas aprendiendo código HTML/CSS con Tailwind CSS
+			</p>
+
+		</div>
+	</div>
+
+
+	<!-- BARRA DE NAVEGACIÓN -->
+	<nav class="w-full border-b py-3 bg-gray-100 border-gray-300 dark:bg-gray-900 dark:border-gray-800">
+
+		<!-- Contenedor principal flex: separa logo, menú central y tu botón -->
+		<div class="w-full flex items-center justify-between px-4 md:px-6">
+
+			<!-- 1. Izquierdo: Logo -->
+			<a class="font-bold flex items-center gap-2 m-0 text-lg text-indigo-400 dark:text-indigo-300" href="#">
+				<i data-lucide="book" class="text-red-400"></i> Nombre/Empresa
+			</a>
+
+			<!-- 2. Centro: Enlaces de navegación permanentes (Sin colapso) -->
+			<ul class="flex flex-row flex-wrap items-center gap-3 md:gap-6 m-0 p-0 list-none">
+				<li>
+					<a class="font-semibold text-base text-gray-600 dark:text-white" href="index.html">Inicio</a>
+				</li>
+				<li>
+					<a class="text-base text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors"
+						href="sobremi.html">Biografía</a>
+				</li>
+				<li>
+					<a class="text-base text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors"
+						href="contacto.html">Contacto</a>
+				</li>
+			</ul>
+
+			<!-- 3. Derecho: Tu Botón Adaptado -->
+			<div class="flex items-center">
+				<button id="themeToggle"
+					class="p-2 rounded-lg bg-transparent hover:bg-gray-300 text-gray-700 dark:text-gray-200 dark:hover:bg-gray-700 focus:outline-none cursor-pointer transition-colors text-xl flex items-center justify-center"
+					aria-label="Cambiar tema">
+					<!-- Icono Sol (Se muestra solo en Modo Oscuro) -->
+					<span id="themeBtnLight" class="hidden dark:inline-flex items-center justify-center">
+						<i data-lucide="sun" class="text-yellow-400"></i>
+					</span>
+					<!-- Icono Luna (Se muestra solo en Modo Claro) -->
+					<span id="themeBtnDark" class="inline-flex dark:hidden items-center justify-center">
+						<i data-lucide="moon" class="text-gray-400"></i>
+					</span>
+				</button>
+			</div>
+
+		</div>
+	</nav>
+
+	<!-- Contenido Principal -->
+    <main class="max-w-4xl mx-auto my-10 px-4">
+
+		<!-- Sección Contacto -->
+		<section id="contacto" class="px-4">
+		  <div class="max-w-xl mx-auto bg-white dark:bg-gray-900 p-6 sm:p-8 rounded-2xl shadow-md border border-gray-200 dark:border-gray-800 transition-colors duration-300">
+			<div class="mb-6">
+			  <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Envíame un mensaje</h2>
+			  <p class="text-sm text-gray-600 dark:text-gray-400 mt-1">
+				Completa los campos y te responderé a la brevedad.
+			  </p>
+			</div>
+
+			<form action="https://formspree.io/f/mwlvjake" method="POST" class="space-y-5">
+			  <!-- Campo Nombre -->
+			  <div>
+				<label for="nombre" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+				  Nombre
+				</label>
+				<input type="text" id="nombre" name="nombre" required placeholder="Tu nombre"
+				  class="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+			  </div>
+
+			  <!-- Campo Correo Electrónico -->
+			  <div>
+				<label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+				  Correo Electrónico
+				</label>
+				<input type="email" id="email" name="email" required placeholder="correo@ejemplo.com"
+				  class="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+			  </div>
+
+			  <!-- Campo Mensaje -->
+			  <div>
+				<label for="mensaje" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+				  Mensaje
+				</label>
+				<textarea id="mensaje" name="mensaje" rows="4" required placeholder="Escribe tu mensaje aquí..."
+				  class="w-full px-4 py-2.5 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition"></textarea>
+			  </div>
+
+			  <!-- Botón Enviar -->
+			  <button type="submit"
+				class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-600 text-white font-semibold rounded-lg shadow-sm transition cursor-pointer">
+				Enviar Mensaje
+			  </button>
+			</form>
+		  </div>
+		</section>
+
+    </main>
+
+	<!-- FOOTER -->
+	<footer class="w-full border-t py-4 mt-auto bg-gray-100 border-gray-300 dark:bg-gray-900 dark:border-gray-800">
+		<div class="w-full px-4 md:px-6">
+			<div class="text-center">
+				<p class="m-0 text-xs text-gray-600 dark:text-gray-400">
+					&copy; <span id="footer-year">2026</span> Mi Blog. Diseñado por
+					<span class="font-semibold text-indigo-700 dark:text-indigo-300">Tu Nombre o Autor</span>.
+					Todos los derechos reservados.
+				</p>
+			</div>
+		</div>
+	</footer>
+
+
+	<!-- DIALOGO NATIVO CON Tailwind CSS -->
+	<dialog id="staticBackdropDialog"
+		class="fixed inset-0 m-auto open:flex flex-col max-w-md w-11/12 sm:w-full rounded-xl bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 p-0 shadow-xl backdrop:bg-gray-900/50 dark:backdrop:bg-gray-950/80 backdrop:backdrop-blur-sm transition-colors duration-300">
+
+		<!-- Dialog Header -->
+		<div class="flex items-center justify-between p-4 border-b border-gray-100 dark:border-gray-800">
+			<h1 class="text-lg font-bold text-gray-900 dark:text-white">
+				Static backdrop
+			</h1>
+			<!-- Botón Cerrar (X) -->
+			<button type="button"
+				class="close-dialog-btn text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 rounded-lg p-1.5 hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+				aria-label="Close">
+				<svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+				</svg>
+			</button>
+		</div>
+
+		<!-- Dialog Body -->
+		<div class="p-6">
+			<p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+				Este diálogo ahora se cerrará si usas los botones de cierre o si haces clic directamente en cualquier parte
+				fuera de este recuadro blanco.
+			</p>
+		</div>
+
+		<!-- Dialog Footer -->
+		<div
+			class="flex justify-end gap-2 p-4 border-t border-gray-100 dark:border-gray-800 bg-gray-50 dark:bg-gray-900/50">
+			<button type="button"
+				class="close-dialog-btn bg-gray-200 hover:bg-gray-300 dark:bg-gray-800 dark:hover:bg-gray-700 text-gray-800 dark:text-gray-200 text-sm font-medium px-4 py-2 rounded-lg transition">
+				Close
+			</button>
+		</div>
+
+	</dialog>
+
+
+	<!-- SCRIPT PARA CONTROL DE THEME. NO BORRAR! -->
+	<script>
+		// Lógica del Botón de Modo Claro / Oscuro
+		const themeToggleBtn = document.getElementById('themeToggle');
+
+		themeToggleBtn.addEventListener('click', () => {
+			// Si ya tiene la clase dark, la quita y guarda 'light'
+			if (document.documentElement.classList.contains('dark')) {
+				document.documentElement.classList.remove('dark');
+				localStorage.setItem('theme', 'light');
+			} else {
+				// Si no la tiene, la agrega y guarda 'dark'
+				document.documentElement.classList.add('dark');
+				localStorage.setItem('theme', 'dark');
+			}
+		});
+	</script>
+
+	<!-- para los ínconos -->
+	<script src="https://cdn.jsdelivr.net/npm/lucide@1.38.0/dist/umd/lucide.min.js"></script>
+	<script>
+		lucide.createIcons();
+	</script>
+
+	<script>
+		const dialog = document.getElementById('staticBackdropDialog');
+		const openBtn = document.getElementById('openDialogBtn');
+		const closeButtons = document.querySelectorAll('.close-dialog-btn');
+
+		// 1. Evento para abrir el diálogo
+		openBtn.addEventListener('click', () => {
+			dialog.showModal();
+		});
+
+		// 2. Evento para cerrar a través de los botones internos
+		closeButtons.forEach(button => {
+			button.addEventListener('click', () => {
+			dialog.close();
+			});
+		});
+
+		// 3. Evento para detectar clics y cerrar si es fuera del contenedor
+		dialog.addEventListener('click', (e) => {
+			const rect = dialog.getBoundingClientRect();
+			const clickedInside = (
+			rect.top <= e.clientY && e.clientY <= rect.top + rect.height &&
+			rect.left <= e.clientX && e.clientX <= rect.left + rect.width
+			);
+
+			// Si el clic no fue dentro del recuadro, significa que pulsó el backdrop (afuera)
+			if (!clickedInside) {
+			dialog.close();
+			}
+		});
+	</script>
+
+</body>
+
+</html>
